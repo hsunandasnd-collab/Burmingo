@@ -419,3 +419,140 @@ player.play().catch(() => alert("Audio could not play"));
 };
 })();
 </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const img = document.createElement("img");
+  img.src = "https://raw.githubusercontent.com/hsunandasnd-collab/Burmingo/main/IMG_5419.jpeg";
+  img.alt = "Welcome to Burmingo";
+  img.style.cssText = "width:100%;max-width:700px;display:block;margin:15px auto;border-radius:20px;";
+  document.body.prepend(img);
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  document.title = "Burmingo V5";
+
+  document.querySelectorAll("h1").forEach(el => {
+    if (el.textContent.trim() === "Burmingo") {
+      el.style.display = "none";
+    }
+  });
+
+  document.body.style.background = "#f0f8ff";
+
+  document.querySelectorAll("p, div").forEach(el => {
+    if (el.children.length === 0) {
+      const t = el.textContent.trim();
+      if (t === "Learn Burmese with joy!" ||
+          t === "👦 🐘" || t === "👦🐘") {
+        el.style.display = "none";
+      }
+    }
+  });
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const img = document.querySelector('img[alt="Welcome to Burmingo"]');
+  if (!img) return;
+
+  const menu = document.createElement("div");
+  menu.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px;max-width:700px;margin:auto;";
+
+  const items = [
+    ["📖 အက္ခရာသင်မယ်", "#e9d5ff", "word"],
+    ["🔊 အသံနားထောင်မယ်", "#ffdfad", "word"],
+    ["✏️ ရေးလေ့ကျင့်မယ်", "#cce8ff", "canvas"],
+    ["🎮 Quiz ကစားမယ်", "#cef5c8", "quiz"]
+  ];
+
+  items.forEach(([label, color, target]) => {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.style.cssText = "background:"+color+";color:#26354a;border:0;border-radius:16px;padding:18px 8px;font-size:16px;font-weight:bold;cursor:pointer;";
+
+    b.onclick = function () {
+      let el = document.getElementById(target);
+
+      if (!el && target === "canvas")
+        el = document.querySelector("canvas");
+
+      if (!el && target === "quiz")
+        el = [...document.querySelectorAll("h2,h3")]
+        .find(e => /choose the correct/i.test(e.textContent));
+
+      if (el)
+        el.scrollIntoView({behavior:"smooth",block:"center"});
+
+      if (label.startsWith("🔊") && el) {
+        const sound = el.nextElementSibling;
+        if (sound && sound.tagName === "BUTTON")
+          sound.click();
+      }
+    };
+
+    menu.appendChild(b);
+  });
+
+  img.after(menu);
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const img = document.querySelector('img[alt="Welcome to Burmingo"]');
+
+  if (img) {
+    img.src = "https://raw.githubusercontent.com/hsunandasnd-collab/Burmingo/main/IMG_5427.jpeg";
+  }
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const img = document.querySelector('img[alt="Welcome to Burmingo"]');
+  if (!img) return;
+
+  const menu = img.nextElementSibling;
+  if (!menu) return;
+
+  function getStars() {
+    const match = document.body.innerText.match(/⭐\s*(\d+)\s*\/\s*33/u);
+    return match ? Number(match[1]) : null;
+  }
+
+  const items = [
+    ["⭐ အဆင့်စစ်မယ်", "#ffd6e5"],
+    ["🏆 အောင်မြင်မှုများ", "#ddd6fe"]
+  ];
+
+  items.forEach(([label, color], i) => {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.style.cssText = "background:"+color+";color:#26354a;border:0;border-radius:16px;padding:18px 8px;font-size:16px;font-weight:bold;cursor:pointer;";
+
+    b.onclick = function () {
+      const stars = getStars();
+
+      if (stars === null) {
+        alert("ကြယ်အရေအတွက်ကို မဖတ်နိုင်သေးပါ။");
+        return;
+      }
+
+      if (i === 0) {
+        alert("⭐ My Progress\n\n"+
+        stars+" / 33 Stars\n"+
+        Math.round(stars/33*100)+"% Completed");
+      } else {
+        alert("🏆 Achievements\n\n"+
+        (stars >= 1 ? "⭐ First Star\n" : "")+
+        (stars >= 10 ? "🥉 Bronze Award\n" : "")+
+        (stars >= 20 ? "🥈 Silver Award\n" : "")+
+        (stars >= 33 ? "🥇 Gold Champion\n" : "")+
+        "\n"+stars+" / 33 Stars");
+      }
+    };
+
+    menu.appendChild(b);
+  });
+});
+</script>
